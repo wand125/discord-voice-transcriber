@@ -1,0 +1,6 @@
+# 動作を確認した版（2026-11）。上げるときは docs/updating.md を読んでから
+faster-whisper==1.2.1
+ctranslate2==4.8.1
+fastapi==0.141.1
+uvicorn==0.52.4
+python-multipart==0.0.32

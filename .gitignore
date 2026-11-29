@@ -1,0 +1,28 @@
+# 秘密情報
+.env
+*.env
+!*.env.example
+.env.*
+!.env.example
+*.pem
+*.key
+.cloudflared/
+
+# 録音データ・実行時のファイル（他人の声と発言を含む）
+recordings/
+bot/laststate.json
+*.log
+*.pcm
+*.flac
+*.wav
+
+# 依存・生成物
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# 手元のバックアップ
+*.bak
+*.bak-*
+.DS_Store

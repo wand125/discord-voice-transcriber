@@ -1,0 +1,17 @@
+# /etc/systemd/system/whisper-server.service として置く。
+# User と パス（/opt/whisper-server）は自分の環境に合わせて書き換える
+[Unit]
+Description=faster-whisper HTTP server for Discord voice transcriber
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=whisper
+WorkingDirectory=/opt/whisper-server
+ExecStart=/opt/whisper-server/start.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

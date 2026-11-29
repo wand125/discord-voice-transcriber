@@ -1,0 +1,14 @@
+# 任意: 通話中だけ有効な閲覧ページ（VIEWER_PORT）を Cloudflare Tunnel でインターネットに出す例。
+# <TUNNEL_ID> と <YOUR_HOSTNAME> は自分のものに置き換える。認証ファイル（*.json）と cert.pem は絶対に公開しない。
+tunnel: <TUNNEL_ID>
+credentials-file: /path/to/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  # 閲覧ページは /v/<トークン> だけ。それ以外のパスは Cloudflare 側で 404 にする
+  - hostname: <YOUR_HOSTNAME>
+    path: ^/v/
+    service: http://127.0.0.1:8081
+  - hostname: <YOUR_HOSTNAME>
+    service: http_status:404
+  # 管理画面（ADMIN_PORT、既定 8080）はここに書かない。認証が無いため
+  - service: http_status:404

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS で録音 bot を常駐させる LaunchDaemon の見本。
+  __NODE__ / __REPO__ / __USER__ を自分の環境に置き換えてから /Library/LaunchDaemons/ に置く（docs/setup.md 参照）。
+  __NODE__ の例: /opt/homebrew/bin/node（nvm なら ~/.nvm/versions/node/vXX/bin/node の絶対パス）
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.example.discord-voice-transcriber</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__NODE__</string>
+		<string>__REPO__/bot/bot.js</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>__REPO__/bot</string>
+	<key>UserName</key>
+	<string>__USER__</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>__REPO__/bot/bot.log</string>
+	<key>StandardErrorPath</key>
+	<string>__REPO__/bot/bot.log</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+</dict>
+</plist>

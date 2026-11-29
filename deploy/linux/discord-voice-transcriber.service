@@ -1,0 +1,20 @@
+# Linux で録音 bot を常駐させる例。/etc/systemd/system/ に置く。
+# User・パス・node の場所は自分の環境に合わせて書き換える（which node で確認）
+[Unit]
+Description=Discord voice transcriber bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=discordbot
+WorkingDirectory=/opt/discord-voice-transcriber/bot
+ExecStart=/usr/bin/node /opt/discord-voice-transcriber/bot/bot.js
+Restart=always
+RestartSec=5
+# 管理画面の /log が読むファイル（.env の BOT_LOG_FILE と揃える）
+StandardOutput=append:/opt/discord-voice-transcriber/bot/bot.log
+StandardError=append:/opt/discord-voice-transcriber/bot/bot.log
+
+[Install]
+WantedBy=multi-user.target

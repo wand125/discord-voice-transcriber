@@ -1,0 +1,3 @@
+# NVIDIA GPU（Linux / WSL2）で動かすときに追加で入れる。CTranslate2 4.x は CUDA 12 系の cuBLAS と cuDNN 9 を使う
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.24.0.43
